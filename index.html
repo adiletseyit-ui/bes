@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Fox</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: #ff8741;
+      }
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      img {
+        width: 300px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Случайная түлкі</h2>
+      <img id="image" src="" alt="fox" />
+      <button id="btn">Показать лису</button>
+    </div>
+
+    <script>
+      const url = "https://randomfox.ca/floof/";
+      const image = document.getElementById("image");
+
+      async function getFox() {
+        const response = await fetch(url);
+        const data = await response.json();
+        image.src = data.image;
+      }
+
+      document.getElementById("btn").addEventListener("click", getFox);
+    </script>
+  </body>
+</html>
